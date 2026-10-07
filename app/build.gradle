@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+def bandAssetsDirectory = layout.buildDirectory.dir('generated/band-app-assets')
+def prepareBandAppAssets = tasks.register('prepareBandAppAssets', Sync) {
+    from("$rootDir/native/build") {
+        include 'fitnav.f3a'
+    }
+    into bandAssetsDirectory
+    includeEmptyDirs = false
+    doFirst {
+        if (!file("$rootDir/native/build/fitnav.f3a").isFile()) {
+            throw new GradleException('Run tools/build-native.sh to build fitnav.f3a first')
+        }
+    }
+}
+
+android {
+    namespace 'dev.fitnav.bridge'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'dev.fitnav.bridge'
+        minSdk 26
+        targetSdk 36
+        versionCode 15
+        versionName '0.8.7-screen-lock-recovery'
+    }
+
+    sourceSets {
+        main {
+            assets.srcDir bandAssetsDirectory.get().asFile
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.configureEach {
+    if (name.startsWith('merge') && name.endsWith('Assets')) {
+        dependsOn prepareBandAppAssets
+    }
+}
+
