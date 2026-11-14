@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Fit Nav</string>
+    <string name="notification_access_title">Get Google Maps directions</string>
+    <string name="notification_access_message">Fit Nav reads Google Maps notifications to detect trips and send turn directions to your band.\n\nAndroid grants access to all notifications; Fit Nav only processes Google Maps.\n\nEnable Fit Nav on the next screen, then return here.</string>
+    <string name="notification_access_later">Not now</string>
+    <string name="notification_access_continue">Open settings</string>
+    <string name="notification_access_settings_unavailable">Open Android Settings and search for Notification access, then enable Fit Nav.</string>
+    <string name="fitnav_settings_title">Fit Nav settings</string>
+    <string name="fitnav_settings_back">Back</string>
+    <string name="fitnav_settings_interval">Map image update interval</string>
+    <string name="fitnav_settings_every_three">Every 3 seconds</string>
+    <string name="fitnav_settings_every_five">Every 5 seconds</string>
+    <string name="fitnav_settings_fast">Update every second near a turn</string>
+    <string name="fitnav_settings_fast_hint">Within about 150 m of the next turn. Actual speed depends on Bluetooth.</string>
+    <string name="fitnav_settings_save">Save</string>
+    <string name="capture_touch_lock_name">Fit Nav touch lock</string>
+    <string name="capture_touch_lock_description">Blocks accidental taps, including on the floating map, while Fit Nav’s dark capture view is open. Press Volume Up to exit.</string>
+    <string name="capture_touch_lock_checkbox">Touch lock during capture (optional)</string>
+    <string name="capture_touch_lock_hint">Blocks taps on the floating map. <b>Press Volume Up to stop capture.</b></string>
+    <string name="capture_volume_up_hint"><b>Press Volume Up to stop capture.</b></string>
+    <string name="capture_touch_lock_permission_title">Enable touch lock</string>
+    <string name="capture_touch_lock_permission_message">In Android Accessibility settings, select Fit Nav touch lock and turn it on. You can also skip this and share your screen without touch lock.</string>
+    <string name="capture_touch_lock_open_settings">Open Accessibility settings</string>
+</resources>
+

@@ -1,0 +1,13 @@
+<resources>
+    <color name="fitnav_background">#0E131C</color>
+    <color name="fitnav_surface">#171F2C</color>
+    <color name="fitnav_on_surface">#EEF3FA</color>
+    <color name="fitnav_on_surface_variant">#A9B8CB</color>
+    <color name="fitnav_primary">#A7C4FF</color>
+    <color name="fitnav_on_primary">#102747</color>
+    <color name="fitnav_outline">#2C394D</color>
+    <color name="fitnav_secondary_container">#223149</color>
+    <color name="fitnav_ready">#8CDFBB</color>
+    <color name="fitnav_ready_container">#193B36</color>
+    <color name="fitnav_ready_outline">#38776A</color>
+</resources>
