@@ -5,11 +5,32 @@
     gen_apps.h   HUB_MODE (0: one app owns the window, 1: a list of apps), HOST_MODE (1: each app is a window of its own, opened by the window manager with the stock slide), and the apps' sources included in the order of the list: APPS[] / NAPPS
 
 Used by src/build_firmware.py and by the emulator tests (src/emu/mkimage.py)."""
-import os, sys
+import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(HERE), "assets"))
 import mkicon
 
 APPS = {"tennis": "app_tennis", "counter": "app_counter", "dice": "app_dice", "mars": "app_mars"}       # name -> the App symbol in src/watch/apps/<name>.c
+
+
+def f3a_icons(outdir, catalog):
+    """Compact 32px glyph fallbacks for existing five-field Manager index rows."""
+    glyphs = {}
+    for name in sorted(os.listdir(catalog)):
+        if not name.endswith('.meta'): continue
+        fields = open(os.path.join(catalog, name), encoding='utf-8').read().strip().split(';')
+        if len(fields) >= 6 and re.fullmatch(r'[a-z0-9_-]{1,11}', fields[0]) and re.fullmatch(r'[0-9a-fA-F]{256}', fields[5]):
+            glyphs[fields[0]] = bytes.fromhex(fields[5])
+    import numpy as np
+    grid = np.zeros((32, 32), dtype=bool)
+    for top in (6, 18):
+        for left in (6, 18): grid[top:top+8, left:left+8] = True
+    glyphs[''] = np.packbits(grid, axis=1, bitorder='big').tobytes()
+    out = ['/* generated Manager glyph fallbacks: 128 bytes per app */',
+           'static const struct { const char *id; u8 bits[128]; } F3A_GLYPHS[] = {']
+    for name, data in sorted(glyphs.items()):
+        out.append('    {"%s", {%s}},' % (name, ','.join('0x%02x' % b for b in data)))
+    out.append('};\n')
+    open(os.path.join(outdir, 'f3a_icons.h'), 'w').write('\n'.join(out))
 
 
 def icons_h():

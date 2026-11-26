@@ -60,6 +60,10 @@ def encode_bl(src, dst):
 
 REPLY_MAIN = (0x2c1d0f92, bytes.fromhex("fff71dbd"))   # b.w 0x2c1d09d0 (tail call): the page of quick replies that the reply icon opens (docs/details.md section 8)
 REPLY_REFRESH = (0x2c1d2598, bytes.fromhex("fef7fcfa"))   # bl 0x2c1d0b94 in the notice window's event function: the page rebuilt when the phone sends new replies (event 0x42)
+TRIPLE_PRESS = (0x2c225f9e, bytes.fromhex("fff737f8"))    # bl 0x2c225010: stock key-up bookkeeping in the GUI-thread dispatcher; hook calls it before counting
+TRIPLE_SETTINGS = (0x2c1b309c, bytes.fromhex("c5f0f6ff"))  # align the next Advanced features card below Double press
+SIDEKEY_UP_POST = (0x2c14ea16, bytes.fromhex("76f7effa")) # bl 0x2c0c4ff8: thread_sidekey posts ordinary key-up 0x401; must remain stock
+EMERGENCY_SOS = (0x2c22612e, bytes.fromhex("38f79ffe"))   # bl 0x2c15ee70: stock five-press emergency SOS trigger; must remain stock
 
 
 def _fn(v): return (v & 0x00ffffff) + 0x2c000000 & ~1 if v else 0     # a record field -> the function's address (the 0x0c.. flash alias removed, Thumb bit cleared)
@@ -98,7 +102,7 @@ def check_stock(p):
     return raw
 
 
-def build(stock, out, loader, takeover, loader_addr=FREE_START, label="Tennis", validate=True, quiet=False, icon=None, slot=0x2b, languages="en", force_slot=False, bluetooth_patches=True, reply_hook=None):
+def build(stock, out, loader, takeover, loader_addr=FREE_START, label="Tennis", validate=True, quiet=False, icon=None, slot=0x2b, languages="en", force_slot=False, bluetooth_patches=True, reply_hook=None, triple_hook=None, triple_settings=None):
     """reply_hook = {"main": Thumb address, "refresh": Thumb address} of reply_page and reply_refresh inside `loader` (the reply keyboard): the two places that build the stock page of quick replies are pointed at them. takeover = {"create": Thumb address, "event": Thumb address} of the two window functions inside `loader`"""
     log = (lambda *a: None) if quiet else print
     new_label = label.encode("ascii") + b"\0"; old_label = b"World Clock\0"
@@ -137,6 +141,17 @@ def build(stock, out, loader, takeover, loader_addr=FREE_START, label="Tennis", 
             assert orig[at(site):at(site) + 4] == stock, "the reply-page site %#x does not hold %s (another version?)" % (site, stock.hex())
             assert loader_addr <= reply_hook[key] & ~1 < lend and reply_hook[key] & 1, "reply hook %s %#x is not a Thumb address inside the loader" % (key, reply_hook[key])
             raw[at(site):at(site) + 4] = enc(site, reply_hook[key] & ~1)
+    if triple_hook is not None:   # explicit opt-in: preserve GUI key-up bookkeeping, then open FitNav after three quick releases
+        site, stock = TRIPLE_PRESS
+        assert orig[at(site):at(site) + 4] == stock, "the triple-press site %#x does not hold %s (another version?)" % (site, stock.hex())
+        assert loader_addr <= triple_hook & ~1 < lend and triple_hook & 1, "triple-press hook %#x is not a Thumb address inside the loader" % triple_hook
+        raw[at(site):at(site) + 4] = encode_bl(site, triple_hook & ~1)
+    if triple_settings is not None:
+        site, stock = TRIPLE_SETTINGS
+        assert triple_hook is not None, "Triple press settings require the key hook"
+        assert orig[at(site):at(site) + 4] == stock, "the Advanced features row alignment site does not match stock"
+        assert loader_addr <= triple_settings & ~1 < lend and triple_settings & 1, "Triple press settings hook must be Thumb code inside the loader"
+        raw[at(site):at(site) + 4] = encode_bl(site, triple_settings & ~1)
     # the other window functions would run on the stock state that we never create: make them no-ops (a function nobody else points at, checked against all 166 records)
     refs = {}
     for w in range(WINDOW_COUNT):
@@ -169,6 +184,7 @@ def build(stock, out, loader, takeover, loader_addr=FREE_START, label="Tennis", 
     log("Bluetooth patches: %s; loader %d bytes at %#x..%#x; take-over of %s (window %#x, list row %d): %s" % ("%d (the watch is open to anyone in range)" % len(SPP_PATCHES) if bluetooth_patches else "none (stock Bluetooth behaviour)", len(loader), loader_addr, lend, sl["name"], sl["window"], sl["row"],
         ", ".join("%s %#x -> b.w %#x" % (k, sl[k], v & ~1) for k, v in takeover.items())))
     if reply_hook is not None: log("reply keyboard: %#x -> %#x (page of the reply icon), %#x -> %#x (refresh)" % (REPLY_MAIN[0], reply_hook["main"] & ~1, REPLY_REFRESH[0], reply_hook["refresh"] & ~1))
+    if triple_hook is not None: log("triple press: GUI key-up bookkeeping %#x -> %#x (stock bookkeeping called; emergency SOS unchanged)" % (TRIPLE_PRESS[0], triple_hook & ~1))
     log("label -> %r; changed language files: %s" % (label, ", ".join("%s (x%d)" % c for c in changed)))
     log("wrote", out, os.path.getsize(out), "bytes")
     if validate:

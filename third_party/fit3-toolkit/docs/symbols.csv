@@ -84,6 +84,7 @@ address,name,kind,confidence,evidence
 0x2c296220,lv_bar_create,func,likely,class_create_obj(0x2c388d64)
 0x2c388d88,lv_line_class,data,likely,"size 52, content size"
 0x2c296654,lv_line_create,func,likely,class_create_obj(0x2c388d88)
+0x2c29666c,lv_line_set_points,func,verified,"stores point pointer at object+44 and u16 count at +48, then invalidates and refreshes self size"
 0x2c388d3c,lv_checkbox_class,data,likely,"size 52, content size"
 0x2c295ba8,lv_checkbox_create,func,likely,class_create_obj(0x2c388d3c)
 0x2c388be8,lv_dropdown_class,data,likely,"w=218,h=content,size 72"
@@ -508,6 +509,7 @@ address,name,kind,confidence,evidence
 0x2c22a6e0,app_wdt_irq_handle,func,verified,"string 'app_wdt_irq_handle' ref; dumps and asserts (reboot)"
 0x2c14b7e0,wm_screen_off_disable_wrapper,func,likely,"wrapper of 0x2c224d60; getter thunk 0x2c14b7e8"
 0x2c225f2c,wm_key_dispatch,func,verified,"side-key msgs 0x400-0x409 -> current window event fn: first queries fn(0,8,0) for a key-policy bitmask (bit2 0x404 -> wm+0x28 window 0x89 power off; bit6 0x406 -> wm_request_deferred(1 wm+0x22=2 watchface); bit7 0x407 -> double-press app; bit9 0x408 -> 0x2c15ee70); bit clear -> fn(1,kind,0) kinds 0x400:0 0x401:1 0x402:4 0x403:3 0x404:2 0x405:5 0x406:6 0x407:7 0x408:9; emulated"
+0x2c225010,wm_key_up_stamp,func,verified,"GUI-thread bookkeeping called only by wm_key_dispatch's 0x401 case; records lv_tick_get() at wm+0xb8 and clears wm+0xb6"
 0x2c224650,wm_key_anim_select,func,likely,"picks transition animation for key-driven wm switches; calls window event fn kind 9 and kind 6 (16 B table)"
 0x200fd42c,wm_key_long_target,data,likely,"wm+0x28 = window id for 0x404 (init 0x89 power off from flash .data image); wm+0x22 = 2 target of 0x406; wm+0x24 = 0x407 target set by wm_set_current 0x2c224d30; wm+0x2a key-capture flag (setter 0x2c224d04) wm+0x30/0x34 key down/up override callbacks (setter 0x2c224d1c)"
 0x2c22664c,wm_swipe_back_detect,func,likely,"called from indev read 0x2c279464; horizontal swipe dx>29: fn(0,7,0) bit1 set => wm_request(3 target arg kind) with kind=wm_key_anim_select(target cur) (decomp; emulated kind chain)"

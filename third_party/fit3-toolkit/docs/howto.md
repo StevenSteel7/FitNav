@@ -23,6 +23,7 @@ python3 -I src/build_firmware.py stock-aza3.bin out.bin --app tennis            
 
 Options: `--label "..."` (the name in the app list; more than 11 characters wraps onto two lines), `--slot` (see below), `--languages all` (rename the entry in every language file; untested outside English),
 `--no-icon`, `--no-install` (a hub without the loader of `.f3x` apps), `--no-native-transitions` (apps open inside the hub's window, without the slide: the fallback), `--no-bluetooth-patches` (see section 4).
+`--triple-fitnav` adds a shortcut for three quick side-button presses (successive releases within 700 ms). Under **Settings → Advanced features → Triple press Home button**, choose the Apps menu or an installed F3X. The shortcut falls back to the Apps menu if the selected app is unavailable or fails validation. The hook runs after the stock GUI key-up bookkeeping and leaves the stock five-press SOS call intact.
 The build compiles the watch code, draws the icons, patches your stock package, repairs every checksum, runs `validate_fwd.py` on the result and prints how much of the free flash it used. It refuses a stock
 package that is not exactly R390XXU0AZA3. To see what changed: `python3 -I src/firmware/fwx.py list out.bin`.
 

@@ -63,7 +63,8 @@ implement. The arguments reach you unmasked, use only their low byte. Keys (`0x4
 **Keys and what they open.** `wm_key_dispatch` (`0x2c225f2c`) turns the side key's messages into actions, after asking the current window for its key policy: `0x406` the short press goes to the watch face;
 `0x407` the **double press opens the app the user chose** in the watch's settings (KV `0xf8`, an index into a table of 14 windows at `0x2c315c6e`: the app list, a workout page, Health, Media Controller, Find My Phone,
 Weather, Calendar, Settings, Timer, Alarm, Stopwatch, **World Clock**, Camera Remote, Calculator); `0x404` is the power-off menu. `0x408` calls `0x2c15ee70`, which is **the emergency SOS trigger**
-(`app_emergency_sos_started_handle`): it must never be hooked. So an app that wants a key shortcut replaces one of those 14 windows and the user assigns the double press to it; no code patch is needed. [code]
+(`app_emergency_sos_started_handle`). Do not replace it accidentally. The `--triple-fitnav` build option leaves that call intact and instead redirects the GUI dispatcher's ordinary key-up bookkeeping call through a wrapper that calls the stock function and then counts three releases;
+without that option, an app that wants a shortcut should replace one of those 14 windows and use the configurable double press. [code]
 
 **Transitions** (the fourth argument of `wm_open`, also stored in the history): 0 none; `0x14` / 10 the old screen slides right and reveals the target (the "back" slide); `0x13` / 9 the old screen slides left;
 `0xf` / 1 the target slides in from the right (a push from the list); `0x10` / 2 the target slides in from the left; kinds 3, 4, 7, 8, `0xb`, `0xc`, `0x11`, `0x12`, `0x15`, `0x16` move vertically. Kinds come in mirror pairs

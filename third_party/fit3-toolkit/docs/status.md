@@ -48,7 +48,7 @@ Writing your own reply to a notification ([replies.md](replies.md)): **works on 
 - What replacing each other stock app breaks (Alarm, Timer and Stopwatch may keep state outside their window).
 - Other watches and firmware versions: the build refuses anything but R390XXU0AZA3.
 - Why 2 KB writes after every tap restarted the watch; the apps avoid them (a few bytes, 3 s after a change).
-- The factory file commands (`FI^...`) exist in the firmware and include a `FORMAT`; **do not guess their syntax**. The triple press of the side key (message `0x408`) is the emergency SOS: never hook it.
+- The factory file commands (`FI^...`) exist in the firmware and include a `FORMAT`; **do not guess their syntax**. Side-key message `0x408` is the stock five-press emergency SOS event and remains untouched by `--triple-fitnav`; that option counts ordinary key-up dispatches in the GUI thread after calling their stock bookkeeping function.
 - The RTC call, heart-rate and step counters ([details.md](details.md)).
 
 ## Ideas, not planned

@@ -67,6 +67,8 @@ python3 -I src/device/f3x_install.py list
 python3 -I src/build_firmware.py stock-aza3.bin hub.bin --reply-keyboard --kb-lang pl,en    # the layouts you want, or all; needs Roboto (fc-match) for the font
 ```
 
+Add `--triple-fitnav` to make three quick side-button presses open the Apps menu or an installed F3X selected under **Settings → Advanced features → Triple press Home button**. The shortcut defaults to the Apps menu and returns there if its selected app is unavailable.
+
 **4. Write your own** &nbsp;(start from the smallest complete app, [`counter.c`](src/watch/apps/counter.c); the guide is in [src/watch/apps](src/watch/apps/README.md))
 
 ```sh

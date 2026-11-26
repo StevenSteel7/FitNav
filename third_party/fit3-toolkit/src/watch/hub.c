@@ -22,6 +22,13 @@
 #define ORD_MAGIC 0x3144524fu                                    /* "ORD1" */
 #define KEY_INST 0x20                                            /* the key of a list entry: the index of a bundled app, or KEY_INST + the slot of an installed one */
 typedef struct Inst Inst;
+#ifdef F3A_LOADER
+#undef F3X_LOADER
+#include "f3a_loader.h"
+#define INSTALLABLE_SLOTS F3A_SLOTS
+#elif defined(F3X_LOADER)
+#define INSTALLABLE_SLOTS F3X_SLOTS
+#endif
 
 #ifdef F3X_LOADER
 /* ---- installed apps: /user/hub/aNN.f3x (docs/f3x.md) ---- */
@@ -115,13 +122,13 @@ static void order_save(Win *w) {
     blob_save(ORDER_PATH, &f, sizeof f); w->dirty = 0;
 }
 static const char *ent_name(const Ent *e) {
-#ifdef F3X_LOADER
+#ifdef INSTALLABLE_SLOTS
     if (e->in) return e->in->name;
 #endif
     return APPS[e->key]->name;
 }
 static const Icon *ent_icon(const Ent *e) {
-#ifdef F3X_LOADER
+#ifdef INSTALLABLE_SLOTS
     if (e->in) return &e->in->icon;
 #endif
     return APPS[e->key]->icon;
@@ -168,7 +175,7 @@ static void open_sheet(Win *w, int idx) {
     lv_obj_t *s = w->sheet = mk_root(w->scr);
     mk_text(s, 14, 16, 228, FT_BTN, C_WHITE, ALIGN_CENTER, ent_name(en));
     w->l_pos = mk_text(s, 0, 96, SCREEN_W, FT_SMALL, C_MUTED, ALIGN_CENTER, "");
-#ifdef F3X_LOADER
+#ifdef INSTALLABLE_SLOTS
     if (inst) {
         char b[TXT_MAX], *p; u32 t = (en->in->size * 10u + 512u) / 1024u;
         p = putn(b, t / 10u, 1); p = put(p, "."); p = putn(p, t % 10u, 1); put(p, " kB");
@@ -201,7 +208,7 @@ static void on_row(lv_event_t *e) {
         if (w->busy) return;
         w->busy = 1;                                             /* the manager creates the app's window (host_create) and slides it in; this window is deleted when it is left */
         int arg = en->key;
-#ifdef F3X_LOADER
+#ifdef INSTALLABLE_SLOTS
         if (en->in) arg = 0x100 + en->in->slot;
 #endif
         wm_open(2, HOST_ID, arg, 0xf);
@@ -227,7 +234,7 @@ static void on_screen(lv_event_t *e) {
         if (w->cur) w->cur->destroy(w->st);
         free_blk(w);
         if (w->dirty) order_save(w);                             /* the window left with the sheet still open */
-#ifdef F3X_LOADER
+#ifdef INSTALLABLE_SLOTS
         for (int i = 0; i < w->nent; i++) if (w->ent[i].in) app_free(w->ent[i].in);
 #endif
         app_free(w); return;
@@ -243,6 +250,12 @@ static void on_screen(lv_event_t *e) {
 static void add_row(Win *w, int i, const char *name, const Icon *icon) {
     lv_obj_t *r = w->row[i] = mk_box(w->list, 1, 6 + i * (ROW_H + ROW_GAP), 254, ROW_H, 26, C_CARD);
     lv_obj_add_event_cb(r, on_row, 0, w);
+    if (!icon) {
+        lv_obj_t *label = mk_text(r, 0, 0, 230, FT_BTN, C_WHITE, ALIGN_CENTER, name);
+        lv_obj_update_layout(label);
+        lv_obj_align_to(label, r, 9, 0, 0);
+        return;
+    }
     lv_obj_t *im = lv_img_create(r); lv_img_set_src(im, icon); lv_obj_set_pos(im, 12, (ROW_H - 64) / 2);
     lv_obj_t *nm = mk_text(r, 0, 0, 152, FT_BTN, C_WHITE, ALIGN_LEFT, name);          /* like the stock list: 152 wide, wraps onto a second line, centred beside the icon */
     lv_obj_update_layout(nm); lv_obj_align_to(nm, im, ALIGN_OUT_RIGHT_MID, 8, 0);
@@ -254,10 +267,11 @@ static void build_rows(Win *w, int scroll_to_sel) {
     lv_obj_clean(l);
     fill8(w->row, 0, sizeof w->row);
     for (int i = 0; i < w->nent; i++) add_row(w, i, ent_name(&w->ent[i]), ent_icon(&w->ent[i]));
-#ifdef F3X_LOADER
+#ifdef INSTALLABLE_SLOTS
     if (!w->nent) {
         mk_text(l, 0, 90, SCREEN_W, FT_NAME, C_WHITE, ALIGN_CENTER, "No apps yet");
-        mk_text(l, 14, 140, 228, FT_SMALL, C_MUTED, ALIGN_CENTER, "Add apps from a PC");
+        mk_text(l, 14, 140, 228, FT_SMALL, C_MUTED, ALIGN_CENTER,
+                "Add apps from the\nFit3 Manager app or PC");
     }
 #endif
     if (scroll_to_sel) {                                         /* the row centred, within the scrollable range (scroll_to does not clamp) */
@@ -269,13 +283,13 @@ static void build_rows(Win *w, int scroll_to_sel) {
 
 /* (re)reads the apps: the bundled ones, then the installed ones in slot order, then the saved order is applied */
 static void build_list(Win *w) {
-#ifdef F3X_LOADER
+#ifdef INSTALLABLE_SLOTS
     for (int i = 0; i < w->nent; i++) if (w->ent[i].in) app_free(w->ent[i].in);
 #endif
     w->nent = 0;
     for (int i = 0; i < (int)NAPPS && i < 12; i++) { w->ent[w->nent].key = (u8)i; w->ent[w->nent].in = 0; w->nent++; }
-#ifdef F3X_LOADER
-    for (int slot = 0; slot < F3X_SLOTS && w->nent < MAX_ROWS; slot++) {
+#ifdef INSTALLABLE_SLOTS
+    for (int slot = 0; slot < INSTALLABLE_SLOTS && w->nent < MAX_ROWS; slot++) {
         Inst *in = inst_scan(slot); if (!in) continue;
         w->ent[w->nent].key = (u8)(KEY_INST + slot); w->ent[w->nent].in = in; w->nent++;
     }
@@ -287,6 +301,20 @@ static void build_list(Win *w) {
 #if HOST_MODE
 /* ---- the app window: a window record of our own in the RAM table (id HOST_ID), filled when the hub opens ---- */
 static u32 win_event(u32 id, u32 cls, u32 kind);
+#if defined(INSTALLABLE_SLOTS) && defined(TRIPLE_FITNAV)
+#define TRIPLE_PICKER 0x200
+#define TRIPLE_APPS INSTALLABLE_SLOTS
+#ifdef F3A_LOADER
+#define TRIPLE_PATH "/user/apps.triple"
+#else
+#define TRIPLE_PATH "/user/hub.triple"
+#endif
+#define TRIPLE_MAGIC 0x31525446u
+#define TRIPLE_SETTING_BLUE 0x3c9f  /* stock Double press selection text */
+typedef struct { u32 magic, slot; char name[24]; } TripleChoice;
+static void triple_picker(Win *w);
+#endif
+
 /* create(param) of the record: param is what wm_open was given: the index of a bundled app, or 0x100 + the slot of an installed one */
 static lv_obj_t *host_create(u32 param) {
     lv_obj_t *scr = lv_obj_create(0);
@@ -294,12 +322,29 @@ static lv_obj_t *host_create(u32 param) {
     fill8(w, 0, sizeof(Win)); w->scr = scr;
     *(void **)((u8 *)scr + 0x10) = w;
     lv_obj_clear_flag(scr, FL_SCROLLABLE); set_bg_color(scr, C_BLACK); set_bg_opa(scr, 255);
+#if defined(INSTALLABLE_SLOTS) && defined(TRIPLE_FITNAV)
+    if (param == TRIPLE_PICKER) {
+        triple_picker(w);
+        lv_obj_add_event_cb(scr, on_screen, 0, w);
+        return scr;
+    }
+#endif
     const App *a = 0;
     if (param < (u32)NAPPS) a = APPS[param];
 #ifdef F3X_LOADER
     else if (param >= 0x100 && param < 0x100 + F3X_SLOTS) w->blk = inst_load((int)(param - 0x100), &a);
 #endif
     if (a) open_app(w, a);
+#ifdef F3A_LOADER
+    else if (param >= 0x100 && param < 0x100 + INSTALLABLE_SLOTS) {
+        F3Entry entry;
+        w->blk = f3a_load((int)(param - 0x100), &entry);
+        if (w->blk && (w->st = lr_start(scr, entry))) {
+            w->root = scr;
+            w->cur = &f3a_app;
+        }
+    }
+#endif
     if (!w->cur) { free_blk(w); mk_text(scr, 14, 150, 228, FT_BTN, C_WHITE, ALIGN_CENTER, "Cannot open this app"); }
     lv_obj_add_event_cb(scr, on_screen, 0, w);
     return scr;
@@ -314,6 +359,158 @@ static void host_register(void) {
     r[2] = 0x0a; r[3] = 2; r[7] = (u32)host_create; r[8] = 0; r[9] = (u32)host_event; r[10] = (u32)host_nop; r[11] = (u32)host_nop;
     r[0] = 0x01d30000u | HOST_ID;
 }
+
+#if defined(INSTALLABLE_SLOTS) && defined(TRIPLE_FITNAV)
+/* Optional global side-key shortcut. The patched call is the ordinary key-up case inside the GUI
+ * thread's window-manager dispatcher. Its stock timestamp bookkeeping is always called first, so
+ * single press, double press and five-press emergency SOS retain their firmware behavior. Running
+ * here is important: filesystem, allocator and wm_open work is not safe in thread_sidekey. Word 1
+ * of our otherwise-empty HOST_ID record stores a 30-bit tick and a two-bit count; this avoids .bss
+ * and does not overlap the record fields used by the manager. */
+static int same_app(const char *a, const char *b) {
+    for (int i = 0; i < 24; i++) {
+        if (a[i] != b[i]) return 0;
+        if (!a[i]) return 1;
+    }
+    return 0;
+}
+
+static TripleChoice triple_choice(void) {
+    TripleChoice c;
+    if (!blob_load(TRIPLE_PATH, &c, sizeof c) || c.magic != TRIPLE_MAGIC ||
+        c.slot > TRIPLE_APPS || c.name[23]) {
+        fill8(&c, 0, sizeof c);
+        c.magic = TRIPLE_MAGIC;
+        c.slot = TRIPLE_APPS;
+    }
+    return c;
+}
+
+static const char *triple_identity(const Inst *in) {
+#ifdef F3A_LOADER
+    return in->id;
+#else
+    return in->name;
+#endif
+}
+
+static Inst *triple_selected(const TripleChoice *c) {
+    if (c->slot == TRIPLE_APPS) return 0;
+#ifdef F3A_LOADER
+    for (int slot = 0; slot < TRIPLE_APPS; slot++) {
+        Inst *in = inst_scan(slot);
+        if (!in) continue;
+        if (same_app(triple_identity(in), c->name)) return in;
+        app_free(in);
+    }
+    return 0;
+#else
+    Inst *in = inst_scan(c->slot);
+    if (in && !same_app(triple_identity(in), c->name)) { app_free(in); return 0; }
+    return in;
+#endif
+}
+
+static void triple_select(lv_event_t *e) {
+    u32 slot = (u32)lv_event_get_user_data(e);
+    TripleChoice c;
+    fill8(&c, 0, sizeof c);
+    c.magic = TRIPLE_MAGIC;
+    c.slot = slot;
+    if (slot < TRIPLE_APPS) {
+        Inst *in = inst_scan(slot);
+        if (!in) return;
+        mcopy(c.name, triple_identity(in), sizeof c.name);
+        app_free(in);
+    }
+    i32 fd = f_open(TRIPLE_PATH, "w");
+    if (fd < 0) return;
+    i32 written = f_write(fd, &c, sizeof c);
+    f_close(fd);
+    if (written == sizeof c) wm_open(3, -1, 0, BACK_ANIM);
+}
+
+static void triple_row(lv_obj_t *list, int y, const char *name, u32 slot, int selected) {
+    lv_obj_t *row = mk_box(list, 6, y, 244, 66, 22, selected ? C_BTN : C_CARD);
+    lv_obj_t *label = mk_text(row, 0, 0, 224, FT_SMALL, C_WHITE, ALIGN_CENTER, name);
+    lv_obj_update_layout(label);
+    lv_obj_align_to(label, row, 9, 0, 0);  /* LV_ALIGN_CENTER, using the label's measured height */
+    lv_obj_add_event_cb(row, triple_select, EV_CLICKED, (void *)slot);
+}
+
+static void triple_picker(Win *w) {
+    TripleChoice c = triple_choice();
+    mk_text(w->scr, 0, 8, SCREEN_W, FT_NAME, C_WHITE, ALIGN_CENTER, "Triple press");
+    lv_obj_t *list = lv_obj_create(w->scr);
+    lv_obj_set_size(list, SCREEN_W, SCREEN_H - 54);
+    lv_obj_set_pos(list, 0, 54);
+    set_bg_opa(list, 0); set_border_width(list, 0); set_pad_all(list, 0);
+    triple_row(list, 0, "Apps menu", TRIPLE_APPS, c.slot == TRIPLE_APPS);
+    int y = 74;
+    for (u32 slot = 0; slot < TRIPLE_APPS; slot++) {
+        Inst *in = inst_scan(slot);
+        if (!in) continue;
+        triple_row(list, y, in->name, slot, c.slot < TRIPLE_APPS && same_app(triple_identity(in), c.name));
+        app_free(in);
+        y += 74;
+    }
+}
+
+static void triple_settings_open(lv_event_t *e) {
+    (void)e;
+    host_register();
+    wm_open(2, HOST_ID, TRIPLE_PICKER, 0xf);
+}
+
+/* The Advanced features builder aligns its next stock card below Double press.
+ * Insert a sibling card and anchor that next card below ours instead. */
+__attribute__((section(".text.entry.triple_settings"), used))
+void triple_settings_row(lv_obj_t *next, lv_obj_t *double_press, u32 align, i32 x, i32 y) {
+    lv_obj_t *parent = F(0x2c27ae8c, lv_obj_t *, (lv_obj_t *))(double_press);
+    lv_obj_t *row = mk_box(parent, 0, 0, 254, 112, 26, C_CARD);
+    mk_text(row, 13, 12, 228, ROBOTO_MEDIUM(10), C_WHITE, ALIGN_LEFT, "Triple press Home button");
+    TripleChoice choice = triple_choice();
+    Inst *in = triple_selected(&choice);
+    const char *name = in ? in->name : "Apps menu";
+    mk_text(row, 13, 45, 228, FT_SMALL, TRIPLE_SETTING_BLUE, ALIGN_CENTER, name);
+    if (in) app_free(in);
+    lv_obj_add_event_cb(row, triple_settings_open, EV_CLICKED, 0);
+    lv_obj_align_to(row, double_press, align, x, y);
+    lv_obj_align_to(next, row, align, x, y);
+}
+
+static void open_triple_target(void) {
+    TripleChoice c = triple_choice();
+    Inst *in = triple_selected(&c);
+    if (in) {
+        u32 slot = in->slot;
+        app_free(in);
+#ifdef F3A_LOADER
+        F3Entry entry;
+        void *blk = f3a_load(slot, &entry);
+#else
+        const App *app;
+        void *blk = inst_load(slot, &app);
+#endif
+        if (blk) {
+            app_free(blk);
+            host_register();
+            wm_open(2, HOST_ID, 0x100 + slot, 0xf);
+            return;
+        }
+    }
+    wm_open(2, WINDOW_ID, 0, 0xf);
+}
+__attribute__((section(".text.entry.triple"), used)) void triple_fitnav(void) {
+    wm_key_up_stamp();
+    u32 *r = (u32 *)(0x200fb4e4u + HOST_ID * 0x30u), now = lv_tick_get() & 0x3fffffffu, state = r[1];
+    u32 count = state >> 30, elapsed = (now - (state & 0x3fffffffu)) & 0x3fffffffu;
+    count = count && elapsed <= 700u ? count + 1u : 1u;
+    if (count < 3u) { r[1] = now | count << 30; return; }
+    r[1] = 0;                 /* leave the host window record clean before it is registered/opened */
+    open_triple_target();
+}
+#endif
 #endif
 
 /* world_create: first function of the image (--takeover-create gets its address | 1) */
@@ -329,7 +526,7 @@ __attribute__((section(".text.entry"))) lv_obj_t *world_create(u32 param, u32 pa
         lv_obj_t *l = w->list = lv_obj_create(scr);
         lv_obj_set_size(l, SCREEN_W, SCREEN_H - 50); lv_obj_set_pos(l, 0, 50);
         set_bg_opa(l, 0); set_border_width(l, 0); set_radius(l, 0); set_pad_all(l, 0); lv_obj_set_scrollbar_mode(l, 0);
-#ifdef F3X_LOADER
+#ifdef INSTALLABLE_SLOTS
         mkdir_p(HUB_DIR);                                        /* the directory the installer writes into; created on the first visit */
 #endif
         build_list(w);

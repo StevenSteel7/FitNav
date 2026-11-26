@@ -4,8 +4,9 @@
  * This header is included by hub.c and by every app (the files in src/watch/apps); all of it is one translation unit, so unused helpers cost nothing (gc-sections drops them). */
 #ifndef F3_UI_H
 #define F3_UI_H
-typedef unsigned int u32; typedef unsigned short u16; typedef unsigned char u8; typedef int i32;
+typedef unsigned int u32; typedef unsigned short u16; typedef unsigned char u8; typedef int i32; typedef signed short i16;
 typedef struct lv_obj lv_obj_t; typedef struct lv_timer lv_timer_t; typedef struct lv_event lv_event_t; typedef struct lv_indev lv_indev_t;
+typedef struct { i16 x, y; } lv_point_t;
 #define H static __attribute__((unused))
 
 #define F(addr, ret, args) ((ret (*) args)(addr | 1))
@@ -28,6 +29,8 @@ typedef struct lv_obj lv_obj_t; typedef struct lv_timer lv_timer_t; typedef stru
 #define lv_event_get_user_data(e)   F(0x2c27d994, void *, (lv_event_t *))(e)
 #define lv_label_create(p)          F(0x2c28de90, lv_obj_t *, (lv_obj_t *))(p)
 #define lv_label_set_text(o, s)     F(0x2c28e98c, void, (lv_obj_t *, const char *))(o, s)
+#define lv_line_create(p)           F(0x2c296654, lv_obj_t *, (lv_obj_t *))(p)
+#define lv_line_set_points(o, p, n) F(0x2c29666c, void, (lv_obj_t *, const lv_point_t *, u16))(o, p, n)
 #define lv_img_create(p)            F(0x2c2905ac, lv_obj_t *, (lv_obj_t *))(p)
 #define lv_img_set_src(o, d)        F(0x2c29064c, void, (lv_obj_t *, const void *))(o, d)
 #define lv_timer_create(cb, ms, ud) F(0x2c28a3f0, lv_timer_t *, (void (*)(lv_timer_t *), u32, void *))(cb, ms, ud)
@@ -42,15 +45,20 @@ typedef struct lv_obj lv_obj_t; typedef struct lv_timer lv_timer_t; typedef stru
 #define f_read(fd, buf, n)          F(0x2c142dcc, i32, (i32, void *, u32))(fd, buf, n)
 #define f_write(fd, buf, n)         F(0x2c142ee0, i32, (i32, const void *, u32))(fd, buf, n)
 #define f_close(fd)                 F(0x2c142c24, u32, (i32))(fd)
+#define fs_free_bytes(path)         F(0x2c29b792, u32, (const char *))(path)          /* YAFFS free-space query; low word of the byte count (R390XXU0AZA3) */
 #define mkdir_p(path)              F(0x2c1435e0, u32, (const char *))(path)           /* creates every missing directory of the path; 0 = ok */
 #define motor_once(id, flag)        F(0x2c1423f8, u32, (u32, i32))(id, flag)         /* flag != 0: respects the user's vibration setting */
 #define ui_gesture_consume()        F(0x2c224f04, void, (void))()
+#define wm_key_up_stamp()           F(0x2c225010, void, (void))()                    /* stock GUI-thread bookkeeping for message 0x401 */
 #define wm_open(op, id, arg, anim)  F(0x2c225ddc, void, (i32, i32, i32, i32))(op, id, arg, anim)
 #define wm_set_current(id)          F(0x2c224d30, void, (u16))(id)
 #define set_bg_color(o, c)          F(0x2c27d53c, void, (lv_obj_t *, u16, u32))(o, c, 0)
 #define set_bg_opa(o, v)            F(0x2c27d55c, void, (lv_obj_t *, u32, u32))(o, v, 0)
 #define set_border_width(o, v)      F(0x2c27d5ae, void, (lv_obj_t *, i32, u32))(o, v, 0)
 #define set_radius(o, v)            F(0x2c27d6f6, void, (lv_obj_t *, i32, u32))(o, v, 0)
+#define set_line_width(o, v)        F(0x2c27d60a, void, (lv_obj_t *, i32, u32))(o, v, 0)
+#define set_line_rounded(o, v)      F(0x2c27d628, void, (lv_obj_t *, i32, u32))(o, v, 0)
+#define set_line_color(o, c)        F(0x2c27d632, void, (lv_obj_t *, u16, u32))(o, c, 0)
 #define set_text_color(o, c)        F(0x2c27d69a, void, (lv_obj_t *, u16, u32))(o, c, 0)
 #define set_text_font(o, f)         F(0x2c27d6c4, void, (lv_obj_t *, const void *, u32))(o, f, 0)
 #define set_text_align(o, a)        F(0x2c27d6ec, void, (lv_obj_t *, u32, u32))(o, a, 0)

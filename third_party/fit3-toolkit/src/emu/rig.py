@@ -30,6 +30,7 @@ class Rig:
         e.hook(0x2c0c575c, self._fopen); e.hook(0x2c142dcc, self._fread); e.hook(0x2c142ee0, self._fwrite); e.hook(0x2c142c24, self._fclose)
         e.hook(0x2c1423f8, lambda em: self.calls.append(("motor", em.arg(0), em.arg(1))) or 1)
         e.hook(0x2c224f04, lambda em: self.calls.append(("consume",)) or 0)
+        e.hook(0x2c225010, lambda em: self.calls.append(("key_up_stamp",)) or 0)
         e.hook(0x2c225ddc, lambda em: self.calls.append(("wm_open", em.arg(0), em.arg(1) & 0xffffffff, em.arg(2), em.arg(3))) or 0)
         e.hook(0x2c224d30, lambda em: self.calls.append(("set_current", em.arg(0))) or 0)
         e.hook(0x2c1435e0, lambda em: self.calls.append(("mkdir_p", self.e.cstr(em.arg(0)))) or 0)

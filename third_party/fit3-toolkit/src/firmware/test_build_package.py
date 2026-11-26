@@ -6,7 +6,7 @@ the entry's name in the language files, every slot of the app list, and what mus
 import os, random, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "assets"))
 import fwd, build_package as bp, lvlang
-ROOT = os.path.join(HERE, "..", ".."); STOCK = os.path.join(ROOT, "local", "firmware", "stock-aza3.bin"); WORK = os.path.join(ROOT, "local", "work")
+ROOT = os.path.join(HERE, "..", ".."); STOCK = os.environ.get("FIT3_STOCK", os.path.join(ROOT, "local", "firmware", "stock-aza3.bin")); WORK = os.path.join(ROOT, "local", "work")
 if not os.path.exists(STOCK): print("skip: local/firmware/stock-aza3.bin is not there"); sys.exit(0)
 os.makedirs(WORK, exist_ok=True); ok = 0
 def good(what):
@@ -134,4 +134,24 @@ good("... and nothing else in the main image changes")
 refuses("a reply hook outside the loader", reply_hook={"main": 0x2c3a8001, "refresh": HOOK["refresh"]})
 refuses("a reply hook that is not Thumb", reply_hook={"main": HOOK["main"] & ~1, "refresh": HOOK["refresh"]})
 refuses("a reply hook without the refresh entry", reply_hook={"main": HOOK["main"]})
+
+# 6. the explicit triple-press shortcut replaces only the GUI thread's ordinary key-up bookkeeping
+tsite, tbytes = bp.TRIPLE_PRESS
+assert bp.encode_bl(tsite, 0x2c225010) == tbytes, "the stock GUI key-up bookkeeping call must be reproduced by the encoder"
+good("the stock GUI key-up bookkeeping call at the triple-press site is reproduced by the encoder")
+TRIPLE = 0x2c3a0525 + 0xc0
+pt = build("triple.bin", triple_hook=TRIPLE); mt = pt.raw(fwd.MAIN)
+assert mt[bp.at(tsite):bp.at(tsite) + 4] == bp.encode_bl(tsite, TRIPLE & ~1)
+base = build("notriple.bin").raw(fwd.MAIN)
+diff = [i for i in range(len(mt)) if mt[i] != base[i] and i >= 0x1010]
+assert diff and all(bp.at(tsite) <= i < bp.at(tsite) + 4 for i in diff), "only the triple-press call may differ: %s" % [hex(i + bp.BASE) for i in diff[:5]]
+good("triple_hook redirects only the GUI key-up bookkeeping call (apart from the repaired image CRC)")
+for name, (site, stock), target in (
+        ("ordinary side-key-up post", bp.SIDEKEY_UP_POST, 0x2c0c4ff8),
+        ("five-press emergency SOS", bp.EMERGENCY_SOS, 0x2c15ee70)):
+    assert bp.encode_bl(site, target) == stock
+    assert base[bp.at(site):bp.at(site) + 4] == stock and mt[bp.at(site):bp.at(site) + 4] == stock
+    good("triple_hook leaves the stock %s call byte-for-byte unchanged" % name)
+refuses("a triple-press hook outside the loader", triple_hook=0x2c3a8001)
+refuses("a triple-press hook that is not Thumb", triple_hook=TRIPLE & ~1)
 print("%d checks passed" % ok)

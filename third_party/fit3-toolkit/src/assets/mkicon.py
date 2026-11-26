@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-"""mkicon.py: draws our own icons (tennis ball, app grid, plus, die; each on a coloured disc) in the style of the stock icons, as the raw body of an LVGL image.
+"""mkicon.py: draws our own icons (tennis ball, app grid, navigation cursor, plus, die; each on a coloured disc) in the style of the stock icons, as the raw body of an LVGL image.
 
-    python3 -I src/assets/mkicon.py build/tennis_icon.bin [build/tennis_icon.png] [--kind tennis|hub|counter|dice]
+    python3 -I src/assets/mkicon.py build/tennis_icon.bin [build/tennis_icon.png] [--kind tennis|hub|fitnav|counter|dice]
 
 `draw(kind, size)` + `encode` give the 64 x 64 app-list icon; `draw(kind, 64)` + `encode_indexed4` give the 64 x 64 four-bit icons of the hub list (2,112 bytes each).
 
@@ -17,6 +17,7 @@ SIZE, SS = 64, 8                                    # the app-list icon: 64 x 64
 # kind -> disc gradient (top, bottom); the glyph is drawn by GLYPHS[kind] in 64-unit coordinates
 KINDS = {"tennis": ((46, 128, 222), (30, 93, 182)),     # court blue
          "hub": ((64, 196, 150), (28, 140, 108)),       # green
+         "fitnav": ((15, 163, 160), (15, 163, 160)),     # supplied solid teal logo
          "counter": ((250, 168, 44), (226, 118, 22)),   # orange
          "dice": ((154, 104, 232), (104, 60, 190)),     # purple
          "mars": ((214, 96, 52), (150, 52, 30))}        # rust red
@@ -43,6 +44,35 @@ def _glyph_hub(x, y, rgb):
     return np.where(m[..., None], np.array(WHITE, float), rgb)
 
 
+def _polygon(x, y, points):
+    """Even/odd filled-polygon mask for supersampled icon coordinates."""
+    inside = np.zeros(x.shape, bool)
+    px, py = points[-1]
+    for qx, qy in points:
+        crosses = ((qy > y) != (py > y)) & (x < (px - qx) * (y - qy) / (py - qy + 1e-12) + qx)
+        inside ^= crosses
+        px, py = qx, qy
+    return inside
+
+
+def _glyph_fitnav(x, y, rgb):
+    # The supplied Android foreground: 108-unit viewport, 40-degree rotation,
+    # white filled path and a 4.2-unit stroke with round joins.
+    angle = np.deg2rad(40)
+    dx, dy = (x - 32) * 108 / 64, (y - 32) * 108 / 64
+    gx = dx * np.cos(angle) + dy * np.sin(angle) + 54
+    gy = -dx * np.sin(angle) + dy * np.cos(angle) + 54
+    points = ((54, 36.1), (66.7, 69.4), (54, 61.7), (41.3, 69.4))
+    ink = _polygon(gx, gy, points)
+    ax, ay = points[-1]
+    for bx, by in points:
+        vx, vy = bx - ax, by - ay
+        t = np.clip(((gx-ax)*vx + (gy-ay)*vy) / (vx*vx + vy*vy), 0, 1)
+        ink |= (gx-ax-t*vx)**2 + (gy-ay-t*vy)**2 <= 2.1**2
+        ax, ay = bx, by
+    return np.where(ink[..., None], np.array(WHITE, float), rgb)
+
+
 def _glyph_counter(x, y, rgb):
     m = _rr(x, y, 32, 32, 5.0, 19.0, 2.5) | _rr(x, y, 32, 32, 19.0, 5.0, 2.5)    # a bold plus
     return np.where(m[..., None], np.array(WHITE, float), rgb)
@@ -64,7 +94,8 @@ def _glyph_mars(x, y, rgb):
     return np.where(patch[..., None], np.array((86, 190, 98), float), rgb)
 
 
-GLYPHS = {"mars": _glyph_mars, "tennis": _glyph_tennis, "hub": _glyph_hub, "counter": _glyph_counter, "dice": _glyph_dice}
+GLYPHS = {"mars": _glyph_mars, "tennis": _glyph_tennis, "hub": _glyph_hub,
+          "fitnav": _glyph_fitnav, "counter": _glyph_counter, "dice": _glyph_dice}
 
 
 def draw(kind="tennis", size=SIZE):
