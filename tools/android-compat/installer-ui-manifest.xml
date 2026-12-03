@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.fitnav.installercheck">
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="36"/>
+    <application android:debuggable="true" android:label="Fit Nav installer UI checks"/>
+    <instrumentation android:name="dev.fitnav.bridge.InstallerUiChecks" android:targetPackage="dev.fitnav.bridge" android:functionalTest="true"/>
+</manifest>
