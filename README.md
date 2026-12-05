@@ -47,3 +47,5 @@ On the phone, direction updates send automatically after Maps navigation is dete
 See [building](docs/building.md), [Android emulator checks](tools/android-compat/README.md), and [release notes](docs/releases/v0.8.7.md). Build the native app before assembling the Android APK. Build outputs and firmware are distributed as release assets rather than committed to source.
 
 Vendored dependencies retain their upstream notices and licenses. See [THIRD_PARTY.md](THIRD_PARTY.md). This is an unofficial project, unaffiliated with Samsung or Google.
+
+If Fit Nav has been useful to you, you can [buy me a coffee](https://buymeacoffee.com/StevenSteel7).
