@@ -1,26 +1,40 @@
 # Fit Nav
 
-Google Maps navigation on a Samsung Galaxy Fit3: live minimap images, turn directions, distance and a connection indicator, with an Android companion app and a native `.f3a` band app.
+Google Maps navigation on your Samsung Galaxy Fit3: live minimap images, turn directions, distance, a connection indicator and battery status. Fit Nav is the phone and band app; **FitNav Link** is the modified band firmware.
 
-Download the APK, the FitNav Link firmware package and the optional standalone band app from [Releases](https://github.com/StevenSteel7/FitNav/releases). The firmware is for **SM-R390 running R390XXU0AZA3 only**.
+## Quick setup
 
-## Start navigation
+> **CAUTION — flash only on a Samsung Galaxy Fit3 SM-R390 running R390XXU0AZA3. Flashing incompatible hardware or firmware can brick your band.** Check the model and firmware version before resetting or flashing. Keep the original stock firmware for recovery, charge the band to at least 50%, and make sure no other OTA update is pending.
 
-1. Install the release APK on the paired Android phone.
-2. Grant notification access, app notifications and Nearby devices access in Fit Nav. Touch lock is optional.
-3. If needed, install the compatible modified firmware using Fit3 Manager; see [installation](docs/installation.md).
-4. Open **Show setup → Fit3 setup → Install/repair Fit Nav on band**, then open **Apps → Fit Nav** on the band. The Android app installs `.f3a` directly and preserves other installed apps.
-5. Start a route in Google Maps. When Fit Nav detects navigation, tap **Start navigation** and approve Android screen sharing. Keep the floating Google Maps minimap visible.
+1. **Reset your Galaxy Fit3 for first-time setup.** Sync or back up your data first: a factory reset erases the band's data.
+2. **Download Fit3 Manager.** Install the community [Fit3 Manager Android APK](https://github.com/Musicalista/fit3-store-apps-games/releases/download/1.0/fit3-manager.apk) and connect it to your band. [Upstream release and credits](https://github.com/Musicalista/fit3-store-apps-games/releases/tag/1.0).
+3. **Flash FitNav Link using Fit3 Manager.** [Download FitNav Link v0.8.7](https://github.com/StevenSteel7/FitNav/releases/download/v0.8.7/FitNav-Link-v0.8.7-R390XXU0AZA3.bin). In Fit3 Manager, open **Firmware**, select the `.bin`, wait for verification, then follow its transfer and installation prompts. Keep the phone and band together and do not interrupt the update.
+4. **Download and install Fit Nav on your phone.** Install the [Fit Nav Android APK](https://github.com/StevenSteel7/FitNav/releases/download/v0.8.7/FitNav-v0.8.7-debug.apk). In Fit Nav, grant **notification access**, **notifications** and **Nearby devices** access. Touch lock is optional.
+5. **Install Fit Nav on the band.** Open **Apps** on the band once. On the phone, open **Fit Nav → Show setup → Fit3 setup → Install/repair Fit Nav on band**. When installation finishes, open **Apps → Fit Nav** on the band.
+6. **Start a route in Google Maps.** Fit Nav detects active navigation and shows a **Fit Nav Maps** notification. Tap it and approve Android's screen-sharing prompt. Keep the floating Google Maps minimap visible; the map and directions will be sent to Fit Nav on your band.
 
-Direction updates send automatically when Maps navigation is detected and Bluetooth permission is granted. There is no separate native sender switch. Map images use Android's screen-sharing approval. Settings offer 3- or 5-second map updates and an optional faster rate near turns.
+For later app updates, a band that already has the compatible Apps loader can use **Install/repair Fit Nav on band** without another factory reset or firmware flash. All downloads and checksums are on the [release page](https://github.com/StevenSteel7/FitNav/releases/tag/v0.8.7).
 
-## Band firmware
+## FitNav Link firmware features
 
-Firmware downloads use `FitNav-Link-v<version>-R390XXU0AZA3.bin`. See [firmware versions](docs/firmware-versions.md) for the current build and naming scheme.
+The current firmware is **FitNav Link v0.8.7**. See [firmware versions](docs/firmware-versions.md) for versioned download names and compatibility.
 
-FitNav Link v0.8.7 replaces the **Calculator** slot with **Apps**, preserves World Clock, and supports Fit3 Manager's `.f3a` apps. **Settings → Advanced features → Triple press Home button** can open the Apps menu or an installed app. The Apps list reads artwork from app metadata, so later app icon updates do not require another firmware flash.
+- **Triple-press app shortcuts:** on the band, open **Settings → Advanced features → Triple press Home button**. Select **Apps menu** or an installed app, then press the physical Home/side button three times to launch it.
+- **Fit3 Manager app support:** install `.f3a` apps alongside Fit Nav, with app names and icons in the Apps list. App icon updates use metadata supplied by the installer.
+- **Apps menu:** Apps occupies the Calculator slot, while World Clock remains available.
+- **Navigation display:** view the minimap and directions with a smoothly pulsing connection dot and battery indicator.
 
-Fit Nav uses alternating files with CRC32 checks for directions and map frames. Its display controls keep the screen awake at 90% brightness and pause adaptive brightness while the app is open, restoring it on exit. A two-second hold opens the app's action menu.
+## How Fit Nav behaves
+
+While **Fit Nav is open on the band**:
+
+- Brightness is held at **90%**.
+- Normal screen timeout and wrist-down screen-off behavior are temporarily disabled, keeping the map visible.
+- Adaptive brightness is temporarily paused to prevent automatic dimming and brightness flicker.
+- Your previous brightness, screen-off and adaptive-brightness settings are restored when you exit the app.
+- Hold the screen for **2 seconds** to open the action menu. **Reset and close** exits Fit Nav.
+
+On the phone, direction updates send automatically after Maps navigation is detected and Bluetooth permission is granted. Sharing map images requires Android's screen-sharing approval each session. Fit Nav settings offer **3- or 5-second** map updates, plus an optional faster rate near turns. Touch lock remains optional.
 
 ## Build and verify
 
