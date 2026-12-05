@@ -6,12 +6,12 @@ Google Maps navigation on your Samsung Galaxy Fit3: live minimap images, turn di
 
 Check [compatibility and testing](docs/compatibility.md) before resetting or flashing your band.
 
-1. **Reset your Galaxy Fit3 for first-time setup.** Sync or back up your data first: a factory reset erases the band's data.
-2. **Download Fit3 Manager.** Install the community [Fit3 Manager Android APK](https://github.com/Musicalista/fit3-store-apps-games/releases/download/1.0/fit3-manager.apk) and connect it to your band. [Upstream release and credits](https://github.com/Musicalista/fit3-store-apps-games/releases/tag/1.0).
-3. **Flash FitNav Link using Fit3 Manager.** [Download FitNav Link v0.8.7](https://github.com/StevenSteel7/FitNav/releases/download/v0.8.7/FitNav-Link-v0.8.7-R390XXU0AZA3.bin). In Fit3 Manager, open **Firmware**, select the `.bin`, wait for verification, then follow its transfer and installation prompts. Keep the phone and band together and do not interrupt the update.
-4. **Download and install Fit Nav on your phone.** Install the [Fit Nav Android APK](https://github.com/StevenSteel7/FitNav/releases/download/v0.8.7/FitNav-v0.8.7-debug.apk). In Fit Nav, grant **notification access**, **notifications** and **Nearby devices** access. Touch lock is optional.
-5. **Install Fit Nav on the band.** Open **Apps** on the band once. On the phone, open **Fit Nav → Show setup → Fit3 setup → Install/repair Fit Nav on band**. When installation finishes, open **Apps → Fit Nav** on the band.
-6. **Start a route in Google Maps.** Fit Nav detects active navigation and shows a **Fit Nav Maps** notification. Tap it and approve Android's screen-sharing prompt. Keep the floating Google Maps minimap visible; the map and directions will be sent to Fit Nav on your band.
+1. **Reset the band for first-time setup.** Back up your data first; resetting erases it.
+2. **Install [Fit3 Manager](https://github.com/Musicalista/fit3-store-apps-games/releases/download/1.0/fit3-manager.apk)** on your phone and connect to the band.
+3. **Install [FitNav Link firmware](https://github.com/StevenSteel7/FitNav/releases/download/v0.8.7/FitNav-Link-v0.8.7-R390XXU0AZA3.bin)** using Fit3 Manager's **Firmware** screen. Follow its verification and installation prompts, and keep both devices together until it finishes.
+4. **Install [Fit Nav](https://github.com/StevenSteel7/FitNav/releases/download/v0.8.7/FitNav-v0.8.7-debug.apk)** on your phone. Allow notification access, notifications and Nearby devices access.
+5. **Install Fit Nav on the band.** Open **Apps** on the band once. On the phone, go to **Fit Nav → Show setup → Fit3 setup → Install/repair Fit Nav on band**. Then open **Apps → Fit Nav** on the band.
+6. **Start a route in Google Maps.** Tap the **Fit Nav Maps** notification, approve screen sharing, and keep the floating Maps window visible.
 
 For later app updates, a band that already has the compatible Apps loader can use **Install/repair Fit Nav on band** without another factory reset or firmware flash. All downloads and checksums are on the [release page](https://github.com/StevenSteel7/FitNav/releases/tag/v0.8.7).
 
