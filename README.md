@@ -15,6 +15,12 @@ Google Maps navigation on your Samsung Galaxy Fit3: live minimap images, turn di
 
 For later app updates, a band that already has the compatible Apps loader can use **Install/repair Fit Nav on band** without another factory reset or firmware flash. All downloads and checksums are on the [release page](https://github.com/StevenSteel7/FitNav/releases/tag/v0.8.7).
 
+## Bluetooth security limitation
+
+**FitNav Link is less secure than stock firmware.** Its Bluetooth patch keeps the band's serial file/command service connectable and allows connections **without pairing**. **Any nearby Bluetooth device that knows the band's Bluetooth address may connect**, including devices other than your paired phone.
+
+This is a firmware-wide limitation: it remains active after you close Fit Nav and can expose the band's file/command service to unauthorized connections. Restoring stock firmware restores the stock Bluetooth connection restrictions.
+
 ## FitNav Link firmware features
 
 The current firmware is **FitNav Link v0.8.7**. See [firmware versions](docs/firmware-versions.md) for versioned download names and compatibility.
