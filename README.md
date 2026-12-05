@@ -2,7 +2,7 @@
 
 Google Maps navigation on a Samsung Galaxy Fit3: live minimap images, turn directions, distance and a connection indicator, with an Android companion app and a native `.f3a` band app.
 
-Download the APK, the Triple5 firmware package and the optional standalone band app from [Releases](https://github.com/StevenSteel7/FitNav/releases). The firmware is for **SM-R390 running R390XXU0AZA3 only**.
+Download the APK, the FitNav Link firmware package and the optional standalone band app from [Releases](https://github.com/StevenSteel7/FitNav/releases). The firmware is for **SM-R390 running R390XXU0AZA3 only**.
 
 ## Start navigation
 
@@ -16,7 +16,9 @@ Direction updates send automatically when Maps navigation is detected and Blueto
 
 ## Band firmware
 
-The Triple5 build replaces the **Calculator** slot with **Apps**, preserves World Clock, and supports Fit3 Manager's `.f3a` apps. **Settings → Advanced features → Triple press Home button** can open the Apps menu or an installed app. The Apps list reads artwork from app metadata, so later app icon updates do not require another firmware flash.
+Firmware downloads use `FitNav-Link-v<version>-R390XXU0AZA3.bin`. See [firmware versions](docs/firmware-versions.md) for the current build and naming scheme.
+
+FitNav Link v0.8.7 replaces the **Calculator** slot with **Apps**, preserves World Clock, and supports Fit3 Manager's `.f3a` apps. **Settings → Advanced features → Triple press Home button** can open the Apps menu or an installed app. The Apps list reads artwork from app metadata, so later app icon updates do not require another firmware flash.
 
 Fit Nav uses alternating files with CRC32 checks for directions and map frames. Its display controls keep the screen awake at 90% brightness and pause adaptive brightness while the app is open, restoring it on exit. A two-second hold opens the app's action menu.
 

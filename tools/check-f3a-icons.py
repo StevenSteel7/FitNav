@@ -15,7 +15,7 @@ from rig import Rig
 from probe_lvgl import A
 from PIL import Image
 
-firmware = sys.argv[1] if len(sys.argv) > 1 else 'local/firmware/triple5/fitnav-apps-f3a-metadata-icons-triple-aza3.bin'
+firmware = sys.argv[1] if len(sys.argv) > 1 else 'local/firmware/fitnav-link/v0.8.7/FitNav-Link-v0.8.7-R390XXU0AZA3.bin'
 out = ROOT / 'local/validation/f3a-metadata-icons'
 out.mkdir(parents=True, exist_ok=True)
 catalog = ROOT / 'third_party/fit3-store-apps-games/apps/dist'

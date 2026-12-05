@@ -15,7 +15,7 @@ from fwx import components, MAIN
 from rig import Rig, bl_target
 from tempfile import NamedTemporaryFile
 
-firmware = sys.argv[1] if len(sys.argv) > 1 else "local/firmware/triple5/fitnav-apps-f3a-metadata-icons-triple-aza3.bin"
+firmware = sys.argv[1] if len(sys.argv) > 1 else "local/firmware/fitnav-link/v0.8.7/FitNav-Link-v0.8.7-R390XXU0AZA3.bin"
 raw = components(firmware)[MAIN]
 with NamedTemporaryFile() as image:
     image.write(raw); image.flush()

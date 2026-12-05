@@ -16,13 +16,13 @@ Set `ANDROID_HOME` and `JAVA_HOME`, or configure the SDK through Android Studio.
 Supply your own original **R390XXU0AZA3** package at `local/firmware/stock/stock-aza3.bin`:
 
 ```sh
-mkdir -p local/firmware/triple5
+mkdir -p local/firmware/fitnav-link/v0.8.7
 .venv-native/bin/python -I third_party/fit3-toolkit/src/build_firmware.py \
   local/firmware/stock/stock-aza3.bin \
-  local/firmware/triple5/fitnav-apps-f3a-metadata-icons-triple-aza3.bin \
+  local/firmware/fitnav-link/v0.8.7/FitNav-Link-v0.8.7-R390XXU0AZA3.bin \
   --f3a --slot Calculator --label Apps --languages all --triple-fitnav
 .venv-native/bin/python -I third_party/fit3-toolkit/src/firmware/validate_fwd.py \
-  local/firmware/triple5/fitnav-apps-f3a-metadata-icons-triple-aza3.bin
+  local/firmware/fitnav-link/v0.8.7/FitNav-Link-v0.8.7-R390XXU0AZA3.bin
 ```
 
 The loader's legacy font generator selects an available system font, so firmware generated on another OS may not be byte-identical to the release. Use the published SHA256SUMS to check downloaded assets.
