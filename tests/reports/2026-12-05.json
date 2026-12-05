@@ -1,0 +1,251 @@
+{
+  "test_date": "2026-12-05",
+  "documentation_prepared": "2026-12-06",
+  "declared_minimum_android": {
+    "version": "8.0",
+    "api": 26,
+    "android_8_through_11_validated": false
+  },
+  "release": {
+    "tag": "v0.8.7",
+    "apk_sha256": "90b8fe18f7bed8a68257bdd92a044141e748c5a9c184f7ef8e0247fee2026453"
+  },
+  "full_compatibility_matrix": {
+    "scope": "Earlier development APK; not the exact released APK",
+    "apk_sha256": "c1a1506fff259b520f84d58dae4a90e695a75ecb6e394c3eb51abbc1df9ad511",
+    "android_versions_passed": 7,
+    "check_groups_passed": 91,
+    "results": [
+      {
+        "android": "12",
+        "api": 31,
+        "result": "PASS",
+        "checks": [
+          "first launch; notification access Settings and service binding",
+          "Nearby devices denial, retry and grant",
+          "Android 12 notifications work without a runtime notification prompt",
+          "Maps callback route detection, directions parsing and Start readiness",
+          "optional touch-lock permission denial, Settings retry and accessibility binding",
+          "navigation ending and restarting updates Start immediately",
+          "settings Save and Back",
+          "screen-sharing consent cancellation and retry",
+          "notification shortcut -> real screen-sharing approval, foreground service, frames, touch-lock overlay",
+          "Volume Up stops capture, restores the app and removes capture notification",
+          "fresh screen-sharing consent and capture restart",
+          "retired transfer worker cannot overwrite a newer capture session",
+          "Material You palette on this Android version"
+        ]
+      },
+      {
+        "android": "12L",
+        "api": 32,
+        "result": "PASS",
+        "checks": [
+          "first launch; notification access Settings and service binding",
+          "Nearby devices denial, retry and grant",
+          "Android 12 notifications work without a runtime notification prompt",
+          "Maps callback route detection, directions parsing and Start readiness",
+          "optional touch-lock permission denial, Settings retry and accessibility binding",
+          "navigation ending and restarting updates Start immediately",
+          "settings Save and Back",
+          "screen-sharing consent cancellation and retry",
+          "notification shortcut -> real screen-sharing approval, foreground service, frames, touch-lock overlay",
+          "Volume Up stops capture, restores the app and removes capture notification",
+          "fresh screen-sharing consent and capture restart",
+          "retired transfer worker cannot overwrite a newer capture session",
+          "Material You palette on this Android version"
+        ]
+      },
+      {
+        "android": "13",
+        "api": 33,
+        "result": "PASS",
+        "checks": [
+          "first launch; notification access Settings and service binding",
+          "Nearby devices denial, retry and grant",
+          "notification permission denial, retry and grant",
+          "Maps callback route detection, directions parsing and Start readiness",
+          "optional touch-lock permission denial, Settings retry and accessibility binding",
+          "navigation ending and restarting updates Start immediately",
+          "settings Save and Back",
+          "screen-sharing consent cancellation and retry",
+          "notification shortcut -> real screen-sharing approval, foreground service, frames, touch-lock overlay",
+          "Volume Up stops capture, restores the app and removes capture notification",
+          "fresh screen-sharing consent and capture restart",
+          "retired transfer worker cannot overwrite a newer capture session",
+          "Material You palette on this Android version"
+        ]
+      },
+      {
+        "android": "14",
+        "api": 34,
+        "result": "PASS",
+        "checks": [
+          "first launch; notification access Settings and service binding",
+          "Nearby devices denial, retry and grant",
+          "notification permission denial, retry and grant",
+          "Maps callback route detection, directions parsing and Start readiness",
+          "optional touch-lock permission denial, Settings retry and accessibility binding",
+          "navigation ending and restarting updates Start immediately",
+          "settings Save and Back",
+          "screen-sharing consent cancellation and retry",
+          "notification shortcut -> real screen-sharing approval, foreground service, frames, touch-lock overlay",
+          "Volume Up stops capture, restores the app and removes capture notification",
+          "fresh screen-sharing consent and capture restart",
+          "retired transfer worker cannot overwrite a newer capture session",
+          "Material You palette on this Android version"
+        ]
+      },
+      {
+        "android": "15",
+        "api": 35,
+        "result": "PASS",
+        "checks": [
+          "first launch; notification access Settings and service binding",
+          "Nearby devices denial, retry and grant",
+          "notification permission denial, retry and grant",
+          "Maps callback route detection, directions parsing and Start readiness",
+          "optional touch-lock permission denial, Settings retry and accessibility binding",
+          "navigation ending and restarting updates Start immediately",
+          "settings Save and Back",
+          "screen-sharing consent cancellation and retry",
+          "notification shortcut -> real screen-sharing approval, foreground service, frames, touch-lock overlay",
+          "Volume Up stops capture, restores the app and removes capture notification",
+          "fresh screen-sharing consent and capture restart",
+          "retired transfer worker cannot overwrite a newer capture session",
+          "Material You palette on this Android version"
+        ]
+      },
+      {
+        "android": "16",
+        "api": 36,
+        "result": "PASS",
+        "checks": [
+          "first launch; notification access Settings and service binding",
+          "Nearby devices denial, retry and grant",
+          "notification permission denial, retry and grant",
+          "Maps callback route detection, directions parsing and Start readiness",
+          "optional touch-lock permission denial, Settings retry and accessibility binding",
+          "navigation ending and restarting updates Start immediately",
+          "settings Save and Back",
+          "screen-sharing consent cancellation and retry",
+          "notification shortcut -> real screen-sharing approval, foreground service, frames, touch-lock overlay",
+          "Volume Up stops capture, restores the app and removes capture notification",
+          "fresh screen-sharing consent and capture restart",
+          "retired transfer worker cannot overwrite a newer capture session",
+          "Material You palette on this Android version"
+        ]
+      },
+      {
+        "android": "17",
+        "api": 37,
+        "result": "PASS",
+        "checks": [
+          "first launch; notification access Settings and service binding",
+          "Nearby devices denial, retry and grant",
+          "notification permission denial, retry and grant",
+          "Maps callback route detection, directions parsing and Start readiness",
+          "optional touch-lock permission denial, Settings retry and accessibility binding",
+          "navigation ending and restarting updates Start immediately",
+          "settings Save and Back",
+          "screen-sharing consent cancellation and retry",
+          "notification shortcut -> real screen-sharing approval, foreground service, frames, touch-lock overlay",
+          "Volume Up stops capture, restores the app and removes capture notification",
+          "fresh screen-sharing consent and capture restart",
+          "retired transfer worker cannot overwrite a newer capture session",
+          "Material You palette on this Android version"
+        ]
+      }
+    ]
+  },
+  "optional_touch_lock_follow_up": {
+    "scope": "Later development APK",
+    "apk_sha256": "3afca80c4f7cd6f7679b3ae0667f7b17d220c0b808533d23770928aa0c2766b9",
+    "results": [
+      {
+        "android": "12",
+        "api": 31,
+        "result": "PASS",
+        "checks": [
+          "first launch; notification access Settings and service binding",
+          "Nearby devices denial, retry and grant",
+          "Android 12 notifications work without a runtime notification prompt",
+          "Maps callback route detection, directions parsing and Start readiness",
+          "optional touch-lock permission denial, Settings retry and accessibility binding",
+          "touch lock defaults off; declined access and disabling never block Start",
+          "navigation ending and restarting updates Start immediately",
+          "settings Save and Back",
+          "screen-sharing consent cancellation and retry",
+          "notification shortcut -> real screen sharing and frames with optional touch lock disabled",
+          "Volume Up stops capture, restores the app and removes capture notification",
+          "fresh screen-sharing consent and capture restart",
+          "retired transfer worker cannot overwrite a newer capture session",
+          "Material You palette on this Android version"
+        ]
+      },
+      {
+        "android": "16",
+        "api": 36,
+        "result": "PASS",
+        "checks": [
+          "first launch; notification access Settings and service binding",
+          "Nearby devices denial, retry and grant",
+          "notification permission denial, retry and grant",
+          "Maps callback route detection, directions parsing and Start readiness",
+          "optional touch-lock permission denial, Settings retry and accessibility binding",
+          "touch lock defaults off; declined access and disabling never block Start",
+          "navigation ending and restarting updates Start immediately",
+          "settings Save and Back",
+          "screen-sharing consent cancellation and retry",
+          "notification shortcut -> real screen sharing and frames with optional touch lock disabled",
+          "Volume Up stops capture, restores the app and removes capture notification",
+          "fresh screen-sharing consent and capture restart",
+          "retired transfer worker cannot overwrite a newer capture session",
+          "Material You palette on this Android version"
+        ]
+      }
+    ]
+  },
+  "icon_metadata_and_automatic_sender": {
+    "android_api": 31,
+    "apk_sha256": "b68ad151b1f2dc6b4e47bb73984d3ac1896b2ee21ed32a776862b4f3da7cf898",
+    "result": "PASS",
+    "checks": [
+      "Android VectorDrawable rendered actual icon metadata",
+      "Colors and 32px glyph valid",
+      "Repair upgrades legacy metadata",
+      "Metadata exported for ARM loader tests",
+      "Automatic route and route-end sending ignore old disabled preference",
+      "Missing Bluetooth permission prevents Bluetooth transfer"
+    ],
+    "scope": "Development APK before the final install-panel fix"
+  },
+  "release_install_panel_regression": {
+    "android_api": 31,
+    "apk_sha256": "90b8fe18f7bed8a68257bdd92a044141e748c5a9c184f7ef8e0247fee2026453",
+    "result": "PASS",
+    "checks": [
+      "Actual install tap, busy button and no-band failure",
+      "Progress and success status layouts",
+      "Same screen, button, expanded panel and scroll position"
+    ],
+    "scope": "Exact released v0.8.7 APK"
+  },
+  "physical_phone": {
+    "model": "Moto Edge 60 Pro",
+    "android_version": "17",
+    "api": 37,
+    "checks": [
+      "APK installation",
+      "Installed APK checksum matched release APK"
+    ],
+    "os_version_observed": "2026-12-06"
+  },
+  "limitations": [
+    "Android 8.0 through 11 are not validated",
+    "Full seven-version compatibility matrix was not rerun on the exact release APK",
+    "Maps notification callbacks are simulated",
+    "Real Google Maps GPS/PiP content and physical Fit3 Bluetooth transfers are outside the emulator suite",
+    "The exact latest firmware package has not been physically flashed and verified during release preparation"
+  ]
+}
