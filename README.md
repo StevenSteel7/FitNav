@@ -48,4 +48,6 @@ See [building](docs/building.md), [Android emulator checks](tools/android-compat
 
 Vendored dependencies retain their upstream notices and licenses. See [THIRD_PARTY.md](THIRD_PARTY.md). This is an unofficial project, unaffiliated with Samsung or Google.
 
-If Fit Nav has been useful to you, you can [buy me a coffee](https://buymeacoffee.com/StevenSteel7).
+## Support
+
+If Fit Nav is useful to you, consider [buying me a coffee](https://buymeacoffee.com/StevenSteel7) to support its development.
