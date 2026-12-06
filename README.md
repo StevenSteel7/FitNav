@@ -15,6 +15,15 @@ Check [compatibility and testing](docs/compatibility.md) before resetting or fla
 
 For later app updates, a band that already has the compatible Apps loader can use **Install/repair Fit Nav on band** without another factory reset or firmware flash. All downloads and checksums are on the [release page](https://github.com/StevenSteel7/FitNav/releases/tag/v0.8.7).
 
+## Restore stock firmware
+
+Want to go back to Samsung's original firmware?
+
+1. Download [stock AZA3 firmware — `stock-aza3.bin`](https://raw.githubusercontent.com/yuriyurin/fit3-flasher/588454f473254aac814fe53ee79709d8516c9e33/firmware/stock-aza3.bin) from the upstream fit3-flasher project.
+2. In **Fit3 Manager → Firmware**, select `stock-aza3.bin` and follow the verification, transfer and installation prompts. Keep the phone and band together until the update finishes.
+
+This restores the stock interface and Bluetooth connection restrictions. A factory reset alone does not restore stock firmware. The same [compatibility requirements](docs/compatibility.md) apply.
+
 ## Bluetooth security limitation
 
 **FitNav Link is less secure than stock firmware.** Its Bluetooth patch keeps the band's serial file/command service connectable and allows connections **without pairing**. **Any nearby Bluetooth device that knows the band's Bluetooth address may connect**, including devices other than your paired phone.

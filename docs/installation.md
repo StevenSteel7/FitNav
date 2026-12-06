@@ -18,3 +18,21 @@ The loader occupies the Calculator slot; World Clock remains available. The `.bi
 If the band already has the compatible Apps loader, ordinary Fit Nav app/icon updates use **Install/repair** and do not require reflashing firmware.
 
 The community Bluetooth file-service patch relaxes stock connection restrictions. Native band apps are not sandboxed. Retain the stock recovery package and use only the matching model/version. Latest firmware checks cover package integrity and ARM emulator behavior; the exact latest image has not been flashed and physically verified during this release preparation.
+
+## Restore stock firmware
+
+Use this to return a supported **SM-R390 / AZA3** band from FitNav Link to Samsung's original AZA3 firmware. This is not a supported downgrade method for bands running other firmware versions.
+
+1. [Download `stock-aza3.bin`](https://raw.githubusercontent.com/yuriyurin/fit3-flasher/588454f473254aac814fe53ee79709d8516c9e33/firmware/stock-aza3.bin) from [yuriyurin/fit3-flasher](https://github.com/yuriyurin/fit3-flasher/blob/588454f473254aac814fe53ee79709d8516c9e33/firmware/stock-aza3.bin). Keep the band at 50% battery or more and make sure no other OTA update is pending.
+2. Stop Fit Nav screen sharing and connect the band in Fit3 Manager. Open **Firmware**, select `stock-aza3.bin`, wait for the package checks, and follow the transfer and installation prompts.
+3. Keep both devices together and wait for the band to finish updating and reboot. Reconnect through Galaxy Wearable if needed.
+
+Restoring this package removes the FitNav Link firmware patches, including the custom Apps loader, triple-press shortcuts and relaxed Bluetooth connection restrictions. A factory reset by itself only resets data/settings; it does not replace modified firmware. Do not assume this can recover a band that no longer boots or connects.
+
+The linked package's SHA-256 is:
+
+```text
+25e692badec82afe111c517c19c5dbdb1d28c8558c2b027143c43f5c8d05998a
+```
+
+The download is pinned to an upstream repository revision. Its Git blob matches our local stock package, which passes the updater hash, CRC, layout and all 73 component checks.
